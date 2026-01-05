@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import Bottle from "../Bottle/Bottle";
 import './Bottles.css';
+import { addToLs } from "../../utilities/localstorage";
 
 const Bottles = () => {
   const [bottles, setBottles] = useState([]);
@@ -14,6 +15,7 @@ const Bottles = () => {
 
   const handleAddToCart = bottle => {
     setCart([...cart, bottle]);
+    addToLs(bottle.id);
   }
   return (
     <div>
